@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap');
+
+/* ─── CUSTOM DESIGN TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --emergency-red: #d32f2f;
+  --signal-navy: #0a192f;
+  --reflective-silver: #e2e8f0;
+  --high-vis-yellow: #facc15;
+}
+
+/* ─── GLOBAL ────────────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f8fafc;
+  color: #0a192f;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── SIGNAL GRID BACKGROUND ────────────────────────────────────────────────── */
+.signal-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ─── ENAMEL GLOSS OVERLAY ──────────────────────────────────────────────────── */
+.enamel-gloss {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 50%);
+  position: relative;
+  overflow: hidden;
+}
+
+.enamel-gloss::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.2) 0%, transparent 40%);
+  transform: rotate(25deg);
+  pointer-events: none;
+}
+
+/* ─── CHEVRON WARNING STRIPE ────────────────────────────────────────────────── */
+.chevron-stripe {
+  background: repeating-linear-gradient(45deg,
+      #facc15,
+      #facc15 20px,
+      #0a192f 20px,
+      #0a192f 40px);
+}
+
+/* ─── GLASS CARD ─────────────────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* ─── MONO FONT ──────────────────────────────────────────────────────────────── */
+.mono-data {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ─── SIDEBAR ACTIVE NAV ITEM ───────────────────────────────────────────────── */
+.step-active {
+  border-left: 6px solid #d32f2f !important;
+  background: white !important;
+  color: #d32f2f !important;
+}
+
+/* ─── BUTTON HOVER LIFT EFFECT ──────────────────────────────────────────────── */
+.btn-hover-effect {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-hover-effect:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(211, 47, 47, 0.3);
+}
+
+/* ─── PRINT STYLES ───────────────────────────────────────────────────────────── */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+
+  #print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 210mm;
+    padding: 0;
+    margin: 0;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .receipt-card {
+    width: 100mm;
+    height: 59mm;
+    border: 1px dashed #000;
+    float: left;
+    padding: 10px;
+    box-sizing: border-box;
+    font-size: 10px;
+    background: white;
+    color: black;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}
